@@ -5,12 +5,11 @@ import { posts, formatDate } from '../lib/posts'
 
 <template>
   <section class="intro">
-    <h1>12月の日記</h1>
-    <p>2026年12月。日々のできごとを、ひとつずつ。</p>
+    <h1>jdkfx-advent-calendar-2026</h1>
   </section>
   <Calendar />
   <section class="post-list" aria-labelledby="published-heading">
-    <h2 id="published-heading">公開済みの日記 <span class="post-count">{{ posts.length }}件</span></h2>
+    <h2 id="published-heading">公開済みリスト <span class="post-count">{{ posts.length }}件</span></h2>
     <ul v-if="posts.length">
       <li v-for="post in posts" :key="post.date">
         <time :datetime="post.date">{{ formatDate(post.date) }}</time>

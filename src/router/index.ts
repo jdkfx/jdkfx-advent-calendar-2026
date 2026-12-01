@@ -17,7 +17,7 @@ const router = createRouter({
 router.afterEach((to) => {
   const post = getPost(String(to.params.date ?? ''))
   document.title = to.path === '/'
-    ? '2026年12月の日記 | jdkfx'
+    ? 'jdkfx-advent-calendar-2026'
     : `${post?.title ?? 'ページが見つかりません'} | jdkfx`
 })
 
