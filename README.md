@@ -1,0 +1,66 @@
+# jdkfx Advent Calendar 2026
+
+2026年12月の日記を公開する、Vue 3・TypeScript・Vite製の静的Webアプリです。日曜日始まりのカレンダーと記事一覧から、Markdownの日記を閲覧できます。バックエンドや環境変数は不要です。
+
+## ローカルで起動
+
+Node.js 22.12以降のLTS版を推奨します。
+
+```sh
+npm install
+npm run dev
+```
+
+表示されたローカルURLにアクセスしてください。
+
+## 型チェックとビルド
+
+```sh
+npm run typecheck
+npm run build
+npm run preview
+```
+
+`build` は型チェック後に `dist/` を生成します。`preview` はビルド結果のローカル確認用です。
+
+## 記事の追加
+
+`src/posts/2026-12-02.md` のように、`YYYY-MM-DD.md` 形式でMarkdownファイルを追加します。対象は2026年12月1日から31日です。
+
+```md
+# 今日の日記
+
+ここに本文を書きます。
+```
+
+最初のH1見出しが記事タイトルになります。H1がない場合は日付を表示します。Front Matterは不要です。ファイルの存在だけで公開対象となり、カレンダー・一覧・`/posts/2026-12-02` に自動で反映されます。デプロイ後の追加には再ビルド・再デプロイが必要です。下書きは置かないでください。
+
+見出し、箇条書き、テーブル、コードブロック、引用、画像、リンクに対応します。生HTMLは無効です。
+
+## 画像の使用
+
+画像を `public/images/` に配置し、記事から次のように参照します。
+
+```md
+![写真の説明](/images/photo.jpg)
+```
+
+## Vercelへのデプロイ
+
+GitHubへリポジトリをpushし、VercelでそのリポジトリをImportします。
+
+- Framework Preset: **Vite**
+- Build Command: **npm run build**
+- Output Directory: **dist**
+- 環境変数: 不要
+
+`vercel.json` のSPAリライトにより、記事URLへの直接アクセスや再読み込みに対応します。以降はGitHubへのpushで再デプロイできます。
+
+## 主な構成
+
+- `src/components/`: カレンダーとMarkdown本文
+- `src/views/`: ホーム・記事・404ページ
+- `src/lib/posts.ts`: Markdownの自動読み込みとタイトル抽出
+- `src/router/index.ts`: Historyモードのルーティング
+- `src/posts/`: 日記
+- `public/images/`: 記事用画像
