@@ -1,6 +1,6 @@
 import MarkdownIt from 'markdown-it'
 
-const markdown = new MarkdownIt({ html: false })
+const markdown = new MarkdownIt({ html: true })
 const files = import.meta.glob<string>('../posts/*.md', {
   query: '?raw',
   import: 'default',
