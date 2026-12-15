@@ -58,6 +58,14 @@ GitHubへリポジトリをpushし、VercelでそのリポジトリをImportし�
 
 `vercel.json` のSPAリライトにより、記事URLへの直接アクセスや再読み込みに対応します。以降はGitHubへのpushで再デプロイできます。
 
+## Twitterカード・OGP
+
+`npm run build` は、各記事の最初のH1からタイトルを取得し、Twitterの `summary` カードとOGPのメタタグを含むHTMLを `dist/social/posts/` に生成します。Vercelは `/posts/2026-12-01` へのアクセスに対応するHTMLを返すため、JavaScriptを実行しないクローラーもタイトルを取得できます。記事の追加時に個別の設定は不要です。画像カードは設定していません。
+
+Vercelではシステム環境変数 `VERCEL_PROJECT_PRODUCTION_URL` から `og:url` 用の公開URLを取得します。独自ドメインを使う場合は、Vercelの環境変数に `SITE_URL=https://example.com` を指定して再デプロイしてください。どちらもないローカルビルドでは `og:url` を省略します。
+
+デプロイ後、記事URLの「ページのソースを表示」で `twitter:title` と `og:title` に記事タイトルが入っていることを確認できます。開発サーバーでは生成しないため、確認はビルド・デプロイ後に行ってください。X側のキャッシュや表示仕様によって、再共有してもすぐにカードが更新されない場合があります。
+
 ## 主な構成
 
 - `src/components/`: カレンダーとMarkdown本文

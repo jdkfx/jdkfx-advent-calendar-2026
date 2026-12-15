@@ -1,6 +1,4 @@
-import MarkdownIt from 'markdown-it'
-
-const markdown = new MarkdownIt({ html: true })
+import { parsePost } from './post-content.js'
 const files = import.meta.glob<string>('../posts/*.md', {
   query: '?raw',
   import: 'default',
@@ -17,15 +15,7 @@ export const posts: Post[] = Object.entries(files).flatMap(([path, source]) => {
   const date = path.match(/\/(2026-12-(?:0[1-9]|[12]\d|3[01]))\.md$/)?.[1]
   if (!date) return []
 
-  const tokens = markdown.parse(source, {})
-  const headingIndex = tokens.findIndex((token) => token.type === 'heading_open' && token.tag === 'h1')
-  const heading = headingIndex >= 0 ? tokens[headingIndex + 1] : undefined
-  const title = heading?.children
-    ?.filter((token) => token.type !== 'html_inline')
-    .map((token) => token.type === 'softbreak' || token.type === 'hardbreak' ? ' ' : token.content)
-    .join('').trim() || date
-
-  return [{ date, title, html: markdown.render(source) }]
+  return [parsePost(source, date)]
 }).sort((a, b) => a.date.localeCompare(b.date))
 
 export function getPost(date: string): Post | undefined {
